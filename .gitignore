@@ -1,0 +1,37 @@
+# Python virtual environments & build artifacts
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# macOS / OS metadata
+.DS_Store
+*.swp
+*~
+
+# Source & rendered media files
+*.webm
+*.mp4
+*.mkv
+*.mov
+*.m4a
+*.wav
+*.flac
+*.mp3
+*.aac
+*.ogg
+
+# Per-show & per-episode local workspaces (keep examples/ tracked)
+/shows/
+/episodes/
+**/work/
+**/voices/*.wav
+**/voices/*.npz

@@ -1,0 +1,56 @@
+{
+  "chapter_id": "ch01",
+  "header_left": "SYSTEMS ROUNDTABLE · EPISODE #01",
+  "header_right": "CHAPTER 01 / 01 · 0:00",
+  "title": "Tail Latency & Raft Consensus",
+  "subtitle": "With Elena, Marco, and Priya · AI-dubbed English translation",
+  "panel": {
+    "title": "Replication Architecture: API v2 Write Path",
+    "blocks": [
+      {
+        "type": "branch_tree",
+        "root": {
+          "title": "API v2 Coordinator · 12,500 req/s",
+          "subtitle": "Quorum replication across three availability zones"
+        },
+        "branches": [
+          {
+            "tone": "blue",
+            "pill": "FAST PATH: QUORUM LEASE",
+            "title": "Local Leader Read & Batch Commit",
+            "bullets": [
+              "Median latency reduced by 42.5%",
+              "Zero cross-region hop on leader lease",
+              "Automatic backpressure under burst load"
+            ]
+          },
+          {
+            "tone": "amber",
+            "pill": "FALLBACK: RAFT RECOVERY",
+            "title": "Deterministic Failover Election",
+            "bullets": [
+              "Randomized election timeout (150–300 ms)",
+              "Pre-vote prevents split-brain disruption",
+              "Snapshot streaming for lagging followers"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fact": {
+    "label": "BENCHMARK",
+    "headline": "42.5% Lower Latency",
+    "body": "Combining batched Raft consensus commits with API v2 streaming cut median response times across all three migrations."
+  },
+  "summary": {
+    "label": "IN SHORT",
+    "bullets": [
+      "Sustained 12,500 requests per second",
+      "API v2 batched quorum replication",
+      "Zero downtime across three migrations"
+    ]
+  },
+  "footer_left": "Systems Roundtable · Episode #01",
+  "footer_right": "example.org"
+}

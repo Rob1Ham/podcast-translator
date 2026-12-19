@@ -1,0 +1,39 @@
+[episode]
+id = "ep001"
+show = "systems_roundtable"
+title_source = "Mesa Redonda #01 – Sistemas Distribuidos en Producción"
+title_target = "Systems Roundtable #01 – Distributed Systems in Production"
+source_media = "work/source.webm"
+duration_s = 900.0
+fps = 25
+
+[[speakers]]
+slot = 0
+id = "elena"
+name = "Elena"
+tts_name = "Elena"
+role = "Host"
+center_xy = [112, 936]
+
+[[speakers]]
+slot = 1
+id = "marco"
+name = "Marco"
+tts_name = "Marco"
+role = "Storage Architect"
+center_xy = [234, 936]
+
+[[speakers]]
+slot = 2
+id = "priya"
+name = "Priya"
+tts_name = "Pree-yah"
+role = "Reliability Lead"
+center_xy = [356, 936]
+
+[[chapters]]
+num = 1
+id = "ch01"
+start_s = 0.0
+title_source = "Latencia de cola y consenso Raft"
+title_target = "Tail Latency & Raft Consensus"

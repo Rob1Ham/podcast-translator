@@ -1,0 +1,43 @@
+[show]
+id = "systems_roundtable"
+name = "Systems Roundtable"
+source_language = "es"
+target_language = "en"
+audio_language_tag = "eng"
+disclosure_label = "AI-dubbed English translation"
+
+[video]
+mode = "slides_and_avatars"
+width = 1920
+height = 1080
+fps = 25
+bg_hex = "#f5efe3"
+avatar_cutout_xyxy = [36, 860, 676, 1018]
+caption_box_xyxy = [688, 880, 1862, 1017]
+slide_area_xyxy = [40, 120, 1880, 850]
+avatar_ring_radii_px = [45.5, 50.5]
+ring_color_bounds = { r_min = 200, r_max = 255, g_min = 90, g_max = 190, b_min = 0, b_max = 110 }
+
+[asr]
+whisper_model = "mlx-community/whisper-large-v3-turbo-asr-fp16"
+
+[tts]
+engine = "voxcpm2"
+model_repo = "mlx-community/VoxCPM2-8bit"
+sample_rate_hz = 48000
+max_qa_retries = 4
+
+[audio]
+sample_rate_hz = 48000
+channels = 2
+speaker_target_lufs = -18.0
+master_target_lufs = -16.5
+true_peak_dbtp = -1.0
+room_tone_dbfs = -62.0
+clip_fade_ms = 12
+lead_in_s = 0.24
+pause_clause_s = 0.16
+pause_sentence_s = 0.32
+pause_turn_handoff_s = 0.42
+pause_chapter_s = 0.60
+tail_out_s = 0.40

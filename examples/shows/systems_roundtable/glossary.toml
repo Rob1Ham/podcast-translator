@@ -1,0 +1,25 @@
+# Example shared glossary for Systems Roundtable (Spanish -> English)
+ignore_number_patterns = ['\bAPI\s*v\d+\b', '\bversión\s+dos\s+de\s+la\s+api\b', '\bHTTP/[23]\b']
+forbidden_tts_patterns = ['\^', '\b\d+\b']
+
+[[terms]]
+id = "api_v2"
+source_triggers = ['\bapi\s*v2\b', '\bversión\s+dos\s+de\s+la\s+api\b']
+target_display = "API v2"
+target_allowed = ["API v2"]
+target_tts = "A P I version two"
+scope = "always"
+enforce = "strict"
+rationale = "Keep canonical API v2 display orthography while expanding acronym and version number for TTS."
+source = "Systems Roundtable style guide"
+
+[[terms]]
+id = "raft_consensus"
+source_triggers = ['\bconsenso\s+raft\b', '\braft\b']
+target_display = "Raft consensus"
+target_allowed = ["Raft consensus", "Raft"]
+target_tts = "raft consensus"
+scope = "always"
+enforce = "strict"
+rationale = "Distributed consensus protocol by Ongaro & Ousterhout."
+source = "Raft paper (ATC '14)"
