@@ -43,10 +43,14 @@ SMALL_NUMBER_WORDS_BY_LANG: dict[str, dict[str, str]] = {
 }
 
 
-# CJK ideographs, kana and Hangul are word characters to `\b`, so a digit glued to one (2024年, 2万, 2만) never
-# matched. Numbers are bounded by OTHER word characters instead, which still skips P521, BIP32 and secp256k1.
-_CJK_CHARS = "\u1100-\u11ff\u3040-\u30ff\u3130-\u318f\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff"
-_NUMBER_RE = re.compile(rf"(?<![^\W{_CJK_CHARS}])\d+(?:[.,]\d+)*(?![^\W{_CJK_CHARS}])")
+# CJK ideographs, kana, Hangul and the Thai, Lao and Burmese scripts are word characters to `\b`, so a digit
+# glued to one (2024年, 2万, 2만, 0.1มัน) never matched. Numbers are bounded by OTHER word characters instead, which
+# still skips P521, BIP32 and secp256k1.
+_UNSPACED_SCRIPT_CHARS = (
+    "\u0e00-\u0e7f\u0e80-\u0eff\u1000-\u109f"  # Thai, Lao, Myanmar
+    "\u1100-\u11ff\u3040-\u30ff\u3130-\u318f\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff"  # CJK
+)
+_NUMBER_RE = re.compile(rf"(?<![^\W{_UNSPACED_SCRIPT_CHARS}])\d+(?:[.,]\d+)*(?![^\W{_UNSPACED_SCRIPT_CHARS}])")
 
 # Chinese, Japanese and Korean count large numbers in myriads: 2万 = 20,000; 1.5亿 = 150,000,000
 CJK_MULTIPLIERS: dict[str, int] = {

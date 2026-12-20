@@ -134,3 +134,9 @@ def test_mark_inside_a_split_number_is_not_a_boundary() -> None:
 def test_thai_reference_clip_word_count() -> None:
     # about 33 English words of speech: inside the 8-40 window (it counted 63 at 2 characters per word)
     assert 25 <= count_spoken_words(TH_WHISPER_TEXT, "th") <= 40
+
+
+def test_numbers_glued_to_thai_characters() -> None:
+    # from a real Thai livestream transcript: the number runs straight into the next word
+    assert extract_locale_numbers("เขาจ่ายกัน 0.1มันก็ทำให้ค่า", "th") == {"0.1"}
+    assert extract_locale_numbers("ปี2024เราต้องใช้", "th") == {"2024"}
