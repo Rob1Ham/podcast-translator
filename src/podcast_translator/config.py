@@ -41,6 +41,15 @@ PERIOD_THOUSANDS_LANGS = {
     "da", "de", "el", "es", "fr", "hu", "id", "it", "nl", "no", "pl", "pt", "ro", "ru", "sv", "tr", "uk", "vi",
 }
 
+# Languages written without spaces between words. This is the set Whisper splits on Unicode characters
+# instead of spaces when it builds word timestamps, so its "words" are sub-word pieces with no separator.
+UNSPACED_LANGS = frozenset({"zh", "ja", "yue", "th", "lo", "my"})
+
+
+def is_unspaced_lang(lang_code: str) -> bool:
+    """True for scripts written without spaces between words (Chinese, Japanese, Cantonese, Thai, Lao, Burmese)."""
+    return lang_code.lower().split("-")[0] in UNSPACED_LANGS
+
 
 @dataclass(frozen=True)
 class WorkspacePaths:
