@@ -61,6 +61,8 @@ pause_chapter_s = 0.60
 tail_out_s = 0.40
 ```
 
+**Source languages written without spaces** (`zh`, `ja`, `yue`, also `th`, `lo`, `my`): Whisper returns sub-word pieces for these, so utterance text keeps Whisper's own spacing instead of joining pieces with spaces; full-width `。？！` and `，、；：` count as sentence and clause ends, a space counts as a clause break in Thai and Lao (which write no sentence punctuation), and a mark inside a number Whisper split into pieces (`20,` + `000`) is not a break; and the Stage 5 numeric check reads digits next to CJK characters, full-width digits, and the `千 / 万 萬 만 / 亿 億 억 / 兆 조` multipliers (`2万` = `20000`). Korean is written with spaces and needs none of this.
+
 ---
 
 ## 2. Shared Show Glossary (`shows/<show>/glossary.toml`)

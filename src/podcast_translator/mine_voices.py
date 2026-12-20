@@ -10,6 +10,7 @@ import soundfile as sf
 from scipy import signal
 
 from podcast_translator.config import WorkspacePaths
+from podcast_translator.transcribe import SENTENCE_END_MARKS, count_spoken_words
 
 
 def find_pause_snapped_windows(
@@ -257,8 +258,8 @@ def mine_speaker_voices(paths: WorkspacePaths, show_cfg: dict, glossary_cfg: dic
             )
             tmp_wav.unlink(missing_ok=True)
             txt = (res.text if hasattr(res, "text") else str(res)).strip()
-            n_words = len(txt.split())
-            punc_bonus = 4.0 if txt.endswith((".", "!", "?")) else (1.5 if txt.endswith(",") else 0.0)
+            n_words = count_spoken_words(txt, source_lang)
+            punc_bonus = 4.0 if txt.endswith(SENTENCE_END_MARKS) else (1.5 if txt.endswith((",", "，", "、")) else 0.0)
             cand = (ws, we, {**meta, "final_score": round(meta["purity_score"] + punc_bonus, 2), "word_count": n_words}, txt)
             if 8 <= n_words <= 40 and (best is None or cand[2]["final_score"] > best[2]["final_score"]):
                 best = cand

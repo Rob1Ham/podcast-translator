@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from podcast_translator.config import default_number_separators
@@ -42,6 +43,32 @@ SMALL_NUMBER_WORDS_BY_LANG: dict[str, dict[str, str]] = {
 }
 
 
+# CJK ideographs, kana and Hangul are word characters to `\b`, so a digit glued to one (2024年, 2万, 2만) never
+# matched. Numbers are bounded by OTHER word characters instead, which still skips P521, BIP32 and secp256k1.
+_CJK_CHARS = "\u1100-\u11ff\u3040-\u30ff\u3130-\u318f\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff"
+_NUMBER_RE = re.compile(rf"(?<![^\W{_CJK_CHARS}])\d+(?:[.,]\d+)*(?![^\W{_CJK_CHARS}])")
+
+# Chinese, Japanese and Korean count large numbers in myriads: 2万 = 20,000; 1.5亿 = 150,000,000
+CJK_MULTIPLIERS: dict[str, int] = {
+    "千": 10**3, "천": 10**3,
+    "万": 10**4, "萬": 10**4, "만": 10**4,
+    "亿": 10**8, "億": 10**8, "억": 10**8,
+    "兆": 10**12, "조": 10**12,
+}
+_MULTIPLIER_RE = re.compile(r"\s?([" + "".join(CJK_MULTIPLIERS) + r"])")
+
+# Full-width digits (０-９) and full-width full stop, as Japanese text sometimes writes them
+_FULLWIDTH_DIGITS = str.maketrans("０１２３４５６７８９．", "0123456789.")
+
+
+def _scaled(canonical: str, multiplier: int) -> str:
+    try:
+        value = Decimal(canonical) * multiplier
+    except InvalidOperation:  # a version-like token such as 1.2.3
+        return canonical
+    return str(int(value)) if value == value.to_integral_value() else format(value.normalize(), "f")
+
+
 @dataclass
 class ValidationReport:
     chapter_id: str
@@ -78,13 +105,15 @@ def extract_locale_numbers(
     esc_t = re.escape(t_sep)
     thousands_re = re.compile(rf"^\d{{1,3}}(?:{esc_t}\d{{3}})+$")
 
-    for m in re.finditer(r"\b\d+(?:[.,]\d+)*\b", cleaned):
+    cleaned = cleaned.translate(_FULLWIDTH_DIGITS)
+    for m in _NUMBER_RE.finditer(cleaned):
         tok = m.group(0)
         if thousands_re.match(tok):
-            nums.add(tok.replace(t_sep, ""))
+            canonical = tok.replace(t_sep, "")
         else:
             canonical = tok.replace(t_sep, "").replace(d_sep, ".") if t_sep != d_sep else tok
-            nums.add(canonical)
+        mult = _MULTIPLIER_RE.match(cleaned, m.end())
+        nums.add(_scaled(canonical, CJK_MULTIPLIERS[mult.group(1)]) if mult else canonical)
 
     base_lang = lang_code.lower().split("-")[0]
     for word, digit in SMALL_NUMBER_WORDS_BY_LANG.get(base_lang, {}).items():
